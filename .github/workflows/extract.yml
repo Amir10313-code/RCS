@@ -1,10 +1,9 @@
 name: Extract MashhadRescue
 
-on:
+'on':
 push:
 paths:
-- 'MashhadRescue.zip'
-- '.github/workflows/extract.yml'
+- MashhadRescue.zip
 workflow_dispatch:
 
 permissions:
@@ -13,20 +12,20 @@ contents: write
 jobs:
 extract:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+- uses: actions/checkout@v4
+with:
+ref: ${{ github.ref }}
 
   - name: Extract ZIP
     run: |
       unzip -o MashhadRescue.zip -d .
       rm MashhadRescue.zip
 
-  - name: Commit extracted files
+  - name: Commit changes
     run: |
       git config user.name "github-actions[bot]"
       git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       git add -A
-      git commit -m "Extract MashhadRescue and remove ZIP" || exit 0
+      git commit -m "Extract MashhadRescue"
       git push
