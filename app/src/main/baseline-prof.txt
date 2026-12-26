@@ -1,2 +1,0 @@
-HSPLir/mashhad/rescue/**->**(**)**
-Lir/mashhad/rescue/**;
